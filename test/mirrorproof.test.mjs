@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import {
   buildDecisionReceipt,
   demoTryOnResult,
@@ -114,4 +115,16 @@ test("does not call YouCam without an API key", async () => {
     /not configured/,
   );
   assert.equal(called, false);
+});
+
+test("publishes a redacted, successful live-integration evidence record", async () => {
+  const proof = JSON.parse(await readFile(new URL("../public/evidence/live-proof.json", import.meta.url), "utf8"));
+  assert.equal(proof.http_status, 200);
+  assert.equal(proof.api_status, 200);
+  assert.equal(proof.task_status, "success");
+  assert.equal(proof.poll_attempts, 1);
+  assert.match(proof.output_sha256, /^[A-F0-9]{64}$/);
+  assert.equal("api_key" in proof, false);
+  assert.equal("signed_result_url" in proof, false);
+  assert.equal("task_id" in proof, false);
 });

@@ -1,6 +1,6 @@
 # MirrorProof — YouCam API competition brief
 
-Status: qualified; transparent demo deployed; Devpost registration complete; live YouCam credential pending account recovery
+Status: qualified; transparent demo deployed; Devpost registration complete; live YouCam Clothes V3 integration verified
 
 ## Cash opportunity
 
@@ -32,7 +32,7 @@ This is intentionally not a claim that an AI image proves physical fit. The diff
 - Public source: https://github.com/ceodaradigu/mirrorproof
 - Transparent demo: https://daradigu.com/mirrorproof
 - Hosting fallback: https://relaunch-dept.daradigu.chatgpt.site/mirrorproof
-- Current public mode is explicitly labelled synthetic and does not claim a YouCam API request or generated try-on.
+- The public interactive flow remains a no-billing safe demo, while the page and repository now show the separately verified, visibly labelled YouCam result and its redacted evidence record.
 - The route returned HTTP 200 from both public URLs after RELAUNCH DEPT. version 13 was deployed on 2026-08-07.
 
 ## Smallest credible MVP
@@ -61,9 +61,9 @@ Potential post-competition offer: a hosted widget plus a weekly report showing t
 
 ## External gates
 
-1. Devpost registration is complete and the official 1,000-unit hackathon offer was received in Kai Gmail. The code is intentionally not stored in the repository.
-2. YouCam recognizes the Kai email as an existing account, but its password-recovery endpoint returned `Unable to send the reset email. Please try again later` on two separated attempts. A live API key cannot be retrieved until that upstream account-access error clears.
-3. The local server now implements YouCam's documented AI Clothes V3 start-task and status-polling flow. All eight focused tests pass, but an actual API result is still required before any working-product claim.
+1. Devpost registration is complete and 1,000 free hackathon API units are active through 5 November 2026; the redemption code is not stored in the repository.
+2. The YouCam account is recovered and has an active private key expiring 5 November 2026. The key remains server-side and is not committed.
+3. YouCam's documented AI Clothes V3 start-task and status-polling flow completed successfully with the official sample assets. Nine focused tests pass, and the redacted live record plus hashed output are under `public/evidence/`.
 
 Google Cloud pay-as-you-go must not be activated. The EUR 263 free-trial balance may be used only if deployment materially helps judging and remains within the existing no-charge trial.
 
