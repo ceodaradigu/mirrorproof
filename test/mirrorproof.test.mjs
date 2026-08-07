@@ -46,6 +46,24 @@ test("demo output cannot be mistaken for a YouCam result", () => {
   assert.match(result.disclosure, /No YouCam API request was made/);
 });
 
+test("safe mode replays only the exact verified sample without spending API units", () => {
+  const result = demoTryOnResult({
+    shopperUrl: "https://plugins-media.makeupar.com/strapi/assets/clothes_03_cccd5d4803.jpeg",
+    garmentUrl: "https://plugins-media.makeupar.com/strapi/assets/clothes_reference_full_body_01_5a000d999f.png",
+    garmentCategory: "full_body",
+  });
+
+  assert.equal(result.mode, "verified-sample");
+  assert.equal(result.status, "success");
+  assert.equal(result.resultUrl, "/evidence/mirrorproof-youcam-result.jpg");
+  assert.equal(result.proofUrl, "/evidence/live-proof.json");
+  assert.match(result.disclosure, /No new API request was made/);
+
+  const changedInput = demoTryOnResult({ ...validInput, garmentCategory: "lower_body" });
+  assert.equal(changedInput.mode, "demo");
+  assert.equal(changedInput.resultUrl, null);
+});
+
 test("a positive preview remains compare until independent purchase checks pass", () => {
   const receipt = buildDecisionReceipt({
     reaction: "positive",

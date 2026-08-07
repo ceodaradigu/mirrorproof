@@ -3,6 +3,11 @@ import net from "node:net";
 const GARMENT_CATEGORIES = new Set(["full_body", "upper_body", "lower_body"]);
 const REACTIONS = new Set(["positive", "uncertain", "avoid"]);
 const CONCERNS = new Set(["coverage", "silhouette", "occasion"]);
+const VERIFIED_SAMPLE = Object.freeze({
+  shopperUrl: "https://plugins-media.makeupar.com/strapi/assets/clothes_03_cccd5d4803.jpeg",
+  garmentUrl: "https://plugins-media.makeupar.com/strapi/assets/clothes_reference_full_body_01_5a000d999f.png",
+  garmentCategory: "full_body",
+});
 
 export function validateHttpsImageUrl(raw, fieldName) {
   let url;
@@ -123,6 +128,22 @@ export function buildDecisionReceipt(input) {
 
 export function demoTryOnResult(input) {
   const normalized = normalizeTryOnInput(input);
+
+  if (
+    normalized.shopperUrl === VERIFIED_SAMPLE.shopperUrl &&
+    normalized.garmentUrl === VERIFIED_SAMPLE.garmentUrl &&
+    normalized.garmentCategory === VERIFIED_SAMPLE.garmentCategory
+  ) {
+    return {
+      mode: "verified-sample",
+      status: "success",
+      resultUrl: "/evidence/mirrorproof-youcam-result.jpg",
+      proofUrl: "/evidence/live-proof.json",
+      input: normalized,
+      disclosure: "Replay of a verified AI-generated YouCam result. No new API request was made and no API units were spent.",
+    };
+  }
+
   return {
     mode: "demo",
     status: "synthetic",

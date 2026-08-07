@@ -6,7 +6,7 @@ MirrorProof deliberately does **not** calculate a visual-confidence or fit-confi
 
 ## Current evidence boundary
 
-The public interaction starts in explicitly labelled safe demo mode, so visitor clicks do **not** spend API units. The live integration itself was verified on 7 August 2026 with YouCam's official sample assets: the Clothes V3 task returned HTTP/API 200, completed with `task_status: success` after one poll, and produced the labelled image in `public/evidence/mirrorproof-youcam-result.jpg`.
+The public interaction starts in explicitly labelled safe demo mode, so visitor clicks do **not** spend API units. When the unchanged official sample inputs are submitted, it replays the matching verified result and links its redacted evidence record; changing any sample input falls back to a no-image synthetic explanation instead of reusing evidence for a different request. The live integration itself was verified on 7 August 2026 with YouCam's official sample assets: the Clothes V3 task returned HTTP/API 200, completed with `task_status: success` after one poll, and produced the labelled image in `public/evidence/mirrorproof-youcam-result.jpg`.
 
 The secret key remains private and server-side. The repository contains only a redacted, reproducible evidence record in `public/evidence/live-proof.json`; it never stores the full task identifier, signed result URL, account credential, or API key. The hackathon account has 1,000 free API units with an expiry of 5 November 2026. No paid plan or payment method was activated for this verification.
 
