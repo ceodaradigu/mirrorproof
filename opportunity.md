@@ -29,6 +29,7 @@ This is intentionally not a claim that an AI image proves physical fit. The diff
 
 ## Public evidence
 
+- Public source: https://github.com/ceodaradigu/mirrorproof
 - Transparent demo: https://daradigu.com/mirrorproof
 - Hosting fallback: https://relaunch-dept.daradigu.chatgpt.site/mirrorproof
 - Current public mode is explicitly labelled synthetic and does not claim a YouCam API request or generated try-on.
