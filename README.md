@@ -50,3 +50,11 @@ Never commit the key. The successful redacted trace and its output hash are alre
 ## AI disclosure
 
 This project is being developed with AI assistance. The repository distinguishes the one implemented and verified live integration from the public safe-mode demonstration and from any planned work.
+
+## Public demonstration
+
+- Live product: https://daradigu.com/mirrorproof
+- Public source: https://github.com/ceodaradigu/mirrorproof
+- 2:45 end-to-end video: https://youtu.be/ak7e34FdiZQ
+
+The video is public, identifies AI-assisted production, labels the generated try-on result, shows the verified YouCam evidence boundary and stays within the competition's required one-to-three-minute duration.
