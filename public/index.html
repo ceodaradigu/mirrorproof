@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="MirrorProof turns an AI virtual try-on into a calibrated purchase decision." />
+    <title>MirrorProof — See the look. Keep the uncertainty visible.</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">MIRRORPROOF</a>
+      <span class="status">Prototype · demo mode</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Virtual try-on with an evidence boundary</p>
+        <h1>See the look.<br />Keep the uncertainty visible.</h1>
+        <p class="lede">MirrorProof turns a generated apparel preview into a decision receipt. It shows what helped, what remains unknown, and whether you should buy, compare, or skip.</p>
+        <div class="notice"><strong>Current mode:</strong> synthetic interface demonstration. No YouCam request or generated image is claimed.</div>
+      </section>
+
+      <section class="workspace" aria-labelledby="workspace-title">
+        <div class="section-heading">
+          <p class="step">01</p>
+          <h2 id="workspace-title">Create a decision receipt</h2>
+        </div>
+
+        <form id="try-on-form">
+          <div class="grid two">
+            <label>Shopper image URL
+              <input name="shopperUrl" type="url" required value="https://plugins-media.makeupar.com/strapi/assets/clothes_03_cccd5d4803.jpeg" />
+              <small>HTTPS JPG or PNG. The production flow will use ephemeral uploads.</small>
+            </label>
+            <label>Garment image URL
+              <input name="garmentUrl" type="url" required value="https://plugins-media.makeupar.com/strapi/assets/clothes_reference_full_body_01_5a000d999f.png" />
+              <small>Use a clean product image for the clearest comparison.</small>
+            </label>
+          </div>
+          <label>Garment category
+            <select name="garmentCategory">
+              <option value="full_body">Full body</option>
+              <option value="upper_body">Upper body</option>
+              <option value="lower_body">Lower body</option>
+            </select>
+          </label>
+          <button type="submit">Prepare preview evidence</button>
+        </form>
+
+        <div id="preview-state" class="preview empty" aria-live="polite">
+          <div class="preview-mark">AI</div>
+          <div>
+            <p class="eyebrow">No generated image</p>
+            <h3>Demo interface only</h3>
+            <p>The live adapter remains disabled until the official API key and endpoint are verified.</p>
+          </div>
+        </div>
+
+        <form id="decision-form" hidden>
+          <fieldset>
+            <legend>What did the preview help you judge?</legend>
+            <div class="checks">
+              <label><input type="checkbox" name="concerns" value="coverage" /> Coverage</label>
+              <label><input type="checkbox" name="concerns" value="silhouette" /> Silhouette</label>
+              <label><input type="checkbox" name="concerns" value="occasion" /> Occasion</label>
+            </div>
+          </fieldset>
+          <label>Your reaction
+            <select name="reaction">
+              <option value="positive">I like the visible styling</option>
+              <option value="uncertain">I am still uncertain</option>
+              <option value="avoid">This look is not for me</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>Independent purchase checks</legend>
+            <div class="checks stacked">
+              <label><input type="checkbox" name="sizeConfirmed" /> I checked the retailer's physical size information.</label>
+              <label><input type="checkbox" name="fabricKnown" /> I understand the fabric and care details.</label>
+              <label><input type="checkbox" name="returnPolicyAccepted" /> I accept the return cost and eligibility.</label>
+            </div>
+          </fieldset>
+          <button type="submit">Build my decision receipt</button>
+        </form>
+
+        <section id="receipt" class="receipt" hidden aria-live="polite"></section>
+      </section>
+    </main>
+
+    <footer>
+      <p>AI-generated previews can support style decisions. They cannot prove physical fit, comfort or fabric behavior.</p>
+      <p>Built with AI assistance for the YouCam API Skin AI & Apparel VTO Hackathon. Final submission requires a verified live YouCam integration.</p>
+    </footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

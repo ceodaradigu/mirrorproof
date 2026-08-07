@@ -1,0 +1,117 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  buildDecisionReceipt,
+  demoTryOnResult,
+  normalizeTryOnInput,
+  toYouCamPayload,
+  validateHttpsImageUrl,
+} from "../src/mirrorproof.mjs";
+import { requestYouCamTryOn } from "../src/youcam-client.mjs";
+
+const validInput = {
+  shopperUrl: "https://images.example.com/shopper.png",
+  garmentUrl: "https://images.example.com/garment.jpg",
+  garmentCategory: "upper_body",
+};
+
+test("maps the documented playground fields without inventing an endpoint", () => {
+  assert.deepEqual(toYouCamPayload(validInput), {
+    src_file_url: validInput.shopperUrl,
+    ref_file_url: validInput.garmentUrl,
+    garment_category: "upper_body",
+  });
+});
+
+test("requires HTTPS image URLs and rejects local targets", () => {
+  assert.throws(() => validateHttpsImageUrl("http://example.com/a.png", "image"), /HTTPS/);
+  assert.throws(() => validateHttpsImageUrl("https://localhost/a.png", "image"), /local host/);
+  assert.throws(() => validateHttpsImageUrl("https://127.0.0.1/a.png", "image"), /private or reserved/);
+  assert.throws(() => validateHttpsImageUrl("https://10.0.0.2/a.jpg", "image"), /private or reserved/);
+});
+
+test("allows only supported image types and garment categories", () => {
+  assert.throws(() => normalizeTryOnInput({ ...validInput, shopperUrl: "https://example.com/a.svg" }), /JPG or PNG/);
+  assert.throws(() => normalizeTryOnInput({ ...validInput, garmentCategory: "hat" }), /not supported/);
+  assert.equal(normalizeTryOnInput({ ...validInput, garmentCategory: undefined }).garmentCategory, "full_body");
+});
+
+test("demo output cannot be mistaken for a YouCam result", () => {
+  const result = demoTryOnResult(validInput);
+  assert.equal(result.mode, "demo");
+  assert.equal(result.status, "synthetic");
+  assert.equal(result.resultUrl, null);
+  assert.match(result.disclosure, /No YouCam API request was made/);
+});
+
+test("a positive preview remains compare until independent purchase checks pass", () => {
+  const receipt = buildDecisionReceipt({
+    reaction: "positive",
+    concerns: ["coverage", "silhouette"],
+    sizeConfirmed: false,
+    fabricKnown: true,
+    returnPolicyAccepted: true,
+  });
+  assert.equal(receipt.decision, "compare");
+  assert.equal(receipt.unresolvedRisks.length, 1);
+  assert.match(receipt.disclosure, /does not prove physical fit/);
+});
+
+test("buy requires all independent checks and skip follows an avoid reaction", () => {
+  const buy = buildDecisionReceipt({
+    reaction: "positive",
+    concerns: ["occasion"],
+    sizeConfirmed: true,
+    fabricKnown: true,
+    returnPolicyAccepted: true,
+  });
+  assert.equal(buy.decision, "buy");
+  assert.deepEqual(buy.unresolvedRisks, []);
+
+  const skip = buildDecisionReceipt({ reaction: "avoid", concerns: [] });
+  assert.equal(skip.decision, "skip");
+});
+
+test("starts the documented V3 task and polls until YouCam succeeds", async () => {
+  const calls = [];
+  const responses = [
+    { status: 200, data: { task_id: "task/with/slashes" } },
+    { status: 200, data: { task_status: "running" } },
+    { status: 200, data: { task_status: "success", results: { url: "https://cdn.example.com/result.jpg?token=short" } } },
+  ];
+  const fetchImpl = async (url, init) => {
+    calls.push({ url, method: init.method, authorization: init.headers.authorization });
+    return new Response(JSON.stringify(responses.shift()), {
+      status: 200,
+      headers: { "content-type": "application/json" },
+    });
+  };
+
+  const result = await requestYouCamTryOn(toYouCamPayload(validInput), {
+    apiKey: "private-test-key",
+    fetchImpl,
+    pollIntervalMs: 1,
+    maxPollAttempts: 3,
+    sleep: async () => {},
+  });
+
+  assert.equal(result.mode, "youcam");
+  assert.equal(result.status, "success");
+  assert.equal(result.resultUrl, "https://cdn.example.com/result.jpg?token=short");
+  assert.deepEqual(calls.map(({ method }) => method), ["POST", "GET", "GET"]);
+  assert.match(calls[1].url, /task%2Fwith%2Fslashes$/);
+  assert.ok(calls.every(({ authorization }) => authorization === "Bearer private-test-key"));
+});
+
+test("does not call YouCam without an API key", async () => {
+  let called = false;
+  await assert.rejects(
+    requestYouCamTryOn(toYouCamPayload(validInput), {
+      fetchImpl: async () => {
+        called = true;
+      },
+    }),
+    /not configured/,
+  );
+  assert.equal(called, false);
+});
