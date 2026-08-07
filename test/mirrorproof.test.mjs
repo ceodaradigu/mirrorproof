@@ -8,6 +8,7 @@ import {
   toYouCamPayload,
   validateHttpsImageUrl,
 } from "../src/mirrorproof.mjs";
+import { authorizeLiveJudge } from "../src/live-access.mjs";
 import { requestYouCamTryOn } from "../src/youcam-client.mjs";
 
 const validInput = {
@@ -43,6 +44,24 @@ test("demo output cannot be mistaken for a YouCam result", () => {
   assert.equal(result.status, "synthetic");
   assert.equal(result.resultUrl, null);
   assert.match(result.disclosure, /No YouCam API request was made/);
+});
+
+test("safe mode replays only the exact verified sample without spending API units", () => {
+  const result = demoTryOnResult({
+    shopperUrl: "https://plugins-media.makeupar.com/strapi/assets/clothes_03_cccd5d4803.jpeg",
+    garmentUrl: "https://plugins-media.makeupar.com/strapi/assets/clothes_reference_full_body_01_5a000d999f.png",
+    garmentCategory: "full_body",
+  });
+
+  assert.equal(result.mode, "verified-sample");
+  assert.equal(result.status, "success");
+  assert.equal(result.resultUrl, "/evidence/mirrorproof-youcam-result.jpg");
+  assert.equal(result.proofUrl, "/evidence/live-proof.json");
+  assert.match(result.disclosure, /No new API request was made/);
+
+  const changedInput = demoTryOnResult({ ...validInput, garmentCategory: "lower_body" });
+  assert.equal(changedInput.mode, "demo");
+  assert.equal(changedInput.resultUrl, null);
 });
 
 test("a positive preview remains compare until independent purchase checks pass", () => {
@@ -127,4 +146,20 @@ test("publishes a redacted, successful live-integration evidence record", async 
   assert.equal("api_key" in proof, false);
   assert.equal("signed_result_url" in proof, false);
   assert.equal("task_id" in proof, false);
+});
+
+test("live judge mode fails closed without both server secrets", () => {
+  assert.deepEqual(
+    authorizeLiveJudge({ apiKey: "private-key", expectedToken: "", suppliedToken: "" }),
+    { allowed: false, statusCode: 503, error: "Live judge mode is not configured" },
+  );
+});
+
+test("live judge mode rejects the wrong token and accepts an exact token", () => {
+  const configured = { apiKey: "private-key", expectedToken: "judge-only" };
+  assert.equal(authorizeLiveJudge({ ...configured, suppliedToken: "wrong" }).statusCode, 403);
+  assert.deepEqual(authorizeLiveJudge({ ...configured, suppliedToken: "judge-only" }), {
+    allowed: true,
+    statusCode: 200,
+  });
 });

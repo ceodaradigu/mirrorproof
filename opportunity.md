@@ -63,7 +63,7 @@ Potential post-competition offer: a hosted widget plus a weekly report showing t
 
 1. Devpost registration is complete and 1,000 free hackathon API units are active through 5 November 2026; the redemption code is not stored in the repository.
 2. The YouCam account is recovered and has an active private key expiring 5 November 2026. The key remains server-side and is not committed.
-3. YouCam's documented AI Clothes V3 start-task and status-polling flow completed successfully with the official sample assets. Nine focused tests pass, and the redacted live record plus hashed output are under `public/evidence/`.
+3. YouCam's documented AI Clothes V3 start-task and status-polling flow completed successfully with the official sample assets. Twelve focused tests pass, and the redacted live record plus hashed output are under `public/evidence/`.
 
 Google Cloud pay-as-you-go must not be activated. The EUR 263 free-trial balance may be used only if deployment materially helps judging and remains within the existing no-charge trial.
 

@@ -8,6 +8,7 @@ import {
   normalizeTryOnInput,
   toYouCamPayload,
 } from "./mirrorproof.mjs";
+import { authorizeLiveJudge } from "./live-access.mjs";
 import { requestYouCamTryOn } from "./youcam-client.mjs";
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
@@ -24,9 +25,12 @@ const server = http.createServer(async (request, response) => {
       const apiKey = process.env.YOUCAM_API_KEY?.trim();
 
       if (demoMode) return sendJson(response, 200, demoTryOnResult(input));
-      if (!apiKey) {
-        return sendJson(response, 503, {
-          error: "YouCam API mode is not configured",
+      const expectedToken = process.env.MIRRORPROOF_JUDGE_TOKEN?.trim();
+      const suppliedToken = request.headers["x-mirrorproof-judge-token"]?.trim();
+      const access = authorizeLiveJudge({ apiKey, expectedToken, suppliedToken });
+      if (!access.allowed) {
+        return sendJson(response, access.statusCode, {
+          error: access.error,
           disclosure: "No external API request was made.",
         });
       }

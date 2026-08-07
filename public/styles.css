@@ -35,9 +35,11 @@ fieldset { border: 0; border-top: 1px solid var(--line); margin: 2rem 0 0; paddi
 .checks { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
 .checks label { padding: .7rem .9rem; border: 1px solid var(--line); background: white; }
 .checks.stacked { flex-direction: column; align-items: start; }
-.preview { display: grid; grid-template-columns: 7rem 1fr; gap: 1.5rem; align-items: center; min-height: 12rem; margin: 2rem 0; padding: 1.5rem; border: 1px dashed #889286; background: #eef0e9; }
+.preview { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.5rem; align-items: center; min-height: 12rem; margin: 2rem 0; padding: 1.5rem; border: 1px dashed #889286; background: #eef0e9; }
 .preview-mark { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: var(--forest); color: var(--acid); font-weight: 900; }
 .generated-image { width: 9rem; aspect-ratio: 1; object-fit: cover; border: 3px solid var(--forest); }
+.proof-link { color: var(--forest); font-weight: 750; text-underline-offset: .18em; }
+.proof-link:focus-visible { outline: 3px solid var(--acid); outline-offset: 3px; }
 .preview.verified { border-style: solid; background: #e7eddf; }
 .preview.error { border-color: #9b302c; background: #f8e8e6; }
 .receipt { margin-top: 2rem; padding: clamp(1.2rem, 4vw, 2.5rem); background: var(--ink); color: white; }

@@ -11,14 +11,19 @@ tryOnForm.addEventListener("submit", async (event) => {
 
   try {
     const result = await postJson("/api/try-on", payload);
-    if (result.mode === "youcam" && result.status === "success" && result.resultUrl) {
+    if (result.status === "success" && result.resultUrl) {
+      const isVerifiedReplay = result.mode === "verified-sample";
+      const proofLink = result.proofUrl
+        ? `<p><a class="proof-link" href="${escapeHtml(result.proofUrl)}" target="_blank" rel="noreferrer">Inspect the redacted API evidence</a></p>`
+        : "";
       previewState.className = "preview generated";
       previewState.innerHTML = `
         <img class="generated-image" src="${escapeHtml(result.resultUrl)}" alt="AI-generated virtual try-on preview" />
         <div>
-          <p class="eyebrow">AI-generated</p>
-          <h3>YouCam preview ready</h3>
+          <p class="eyebrow">${isVerifiedReplay ? "AI-generated · verified sample replay" : "AI-generated · live response"}</p>
+          <h3>${isVerifiedReplay ? "Verified YouCam result replayed safely" : "YouCam preview ready"}</h3>
           <p>${escapeHtml(result.disclosure)}</p>
+          ${proofLink}
         </div>`;
     } else {
       previewState.className = "preview synthetic";
