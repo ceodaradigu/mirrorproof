@@ -1,0 +1,17 @@
+{
+  "verified_at": "2026-08-07T05:25:52.2476187+02:00",
+  "provider": "YouCam API by Perfect Corp.",
+  "method": "POST",
+  "endpoint": "https://yce-api-01.makeupar.com/s2s/v2.0/task/cloth-v3",
+  "source_asset": "https://plugins-media.makeupar.com/strapi/assets/clothes_03_cccd5d4803.jpeg",
+  "reference_asset": "https://plugins-media.makeupar.com/strapi/assets/clothes_reference_full_body_01_5a000d999f.png",
+  "garment_category": "full_body",
+  "http_status": 200,
+  "api_status": 200,
+  "task_id_suffix": "vZnmXke4",
+  "poll_attempts": 1,
+  "task_status": "success",
+  "output_file": "mirrorproof-youcam-result.jpg",
+  "output_sha256": "A4196E0F70D0289960C4D3B86487A4E51D7F4E112B7C103CCB322303F43FC24E",
+  "disclosure": "AI-generated preview. It does not prove physical fit, size, comfort, fabric behavior, or return eligibility."
+}

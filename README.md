@@ -4,7 +4,9 @@ MirrorProof turns an AI apparel preview into a calibrated purchase-decision rece
 
 ## Current evidence boundary
 
-The repository starts in explicitly labelled demo mode. Demo mode does **not** call YouCam and does **not** generate a try-on image. Live YouCam mode remains unverified until the official hackathon account provides an API key.
+The public interaction starts in explicitly labelled safe demo mode, so visitor clicks do **not** spend API units. The live integration itself was verified on 7 August 2026 with YouCam's official sample assets: the Clothes V3 task returned HTTP/API 200, completed with `task_status: success` after one poll, and produced the labelled image in `public/evidence/mirrorproof-youcam-result.jpg`.
+
+The secret key remains private and server-side. The repository contains only a redacted, reproducible evidence record in `public/evidence/live-proof.json`; it never stores the full task identifier, signed result URL, account credential, or API key. The hackathon account has 1,000 free API units with an expiry of 5 November 2026. No paid plan or payment method was activated for this verification.
 
 The request adapter is already limited to the request fields exposed by YouCam's official AI Clothes V3 playground:
 
@@ -34,7 +36,7 @@ YOUCAM_POLL_INTERVAL_MS=2000
 YOUCAM_MAX_POLL_ATTEMPTS=45
 ```
 
-Never commit the key. Before any live-product or competition-submission claim, capture one successful API trace with inputs redacted and verify the returned status/result contract. Demo mode remains the safe default, so missing configuration cannot consume API units.
+Never commit the key. The successful redacted trace and its output hash are already captured under `public/evidence/`. Demo mode remains the safe default, so missing configuration or ordinary public visits cannot consume API units.
 
 ## Privacy and safety
 
@@ -42,9 +44,9 @@ Never commit the key. Before any live-product or competition-submission claim, c
 - Local and literal private/reserved IP targets are rejected.
 - The API key is server-side only.
 - Browser camera, microphone and geolocation are disabled by policy.
-- Every preview and decision receipt must remain visibly labelled as AI-generated.
+- Every preview and decision receipt remains visibly labelled as AI-generated.
 - A generated image cannot prove physical size, fit, comfort or fabric behavior.
 
 ## AI disclosure
 
-This project is being developed with AI assistance. All competition statements must distinguish implemented, tested behavior from planned or unverified integration work.
+This project is being developed with AI assistance. The repository distinguishes the one implemented and verified live integration from the public safe-mode demonstration and from any planned work.

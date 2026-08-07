@@ -10,7 +10,7 @@
   <body>
     <header class="site-header">
       <a class="brand" href="/">MIRRORPROOF</a>
-      <span class="status">Prototype · demo mode</span>
+      <span class="status">Live API verified · safe demo</span>
     </header>
 
     <main>
@@ -18,7 +18,7 @@
         <p class="eyebrow">Virtual try-on with an evidence boundary</p>
         <h1>See the look.<br />Keep the uncertainty visible.</h1>
         <p class="lede">MirrorProof turns a generated apparel preview into a decision receipt. It shows what helped, what remains unknown, and whether you should buy, compare, or skip.</p>
-        <div class="notice"><strong>Current mode:</strong> synthetic interface demonstration. No YouCam request or generated image is claimed.</div>
+        <div class="notice"><strong>Verified integration:</strong> YouCam Clothes V3 completed successfully with the official sample assets on 7 August 2026. The interactive form stays in safe demo mode so public visits never spend API units.</div>
       </section>
 
       <section class="workspace" aria-labelledby="workspace-title">
@@ -48,12 +48,12 @@
           <button type="submit">Prepare preview evidence</button>
         </form>
 
-        <div id="preview-state" class="preview empty" aria-live="polite">
-          <div class="preview-mark">AI</div>
+        <div id="preview-state" class="preview generated verified" aria-live="polite">
+          <img class="generated-image" src="/evidence/mirrorproof-youcam-result.jpg" alt="AI-generated YouCam virtual try-on result using official sample assets" />
           <div>
-            <p class="eyebrow">No generated image</p>
-            <h3>Demo interface only</h3>
-            <p>The live adapter remains disabled until the official API key and endpoint are verified.</p>
+            <p class="eyebrow">AI-generated · verified live result</p>
+            <h3>YouCam Clothes V3 completed successfully</h3>
+            <p>Official sample assets, HTTP/API 200, one status poll, successful output. The public form below remains a non-billing demonstration.</p>
           </div>
         </div>
 
@@ -90,7 +90,7 @@
 
     <footer>
       <p>AI-generated previews can support style decisions. They cannot prove physical fit, comfort or fabric behavior.</p>
-      <p>Built with AI assistance for the YouCam API Skin AI & Apparel VTO Hackathon. Final submission requires a verified live YouCam integration.</p>
+      <p>Built with AI assistance for the YouCam API Skin AI & Apparel VTO Hackathon. Live YouCam integration verified on 7 August 2026; public interaction remains in safe demo mode.</p>
     </footer>
     <script type="module" src="/app.js"></script>
   </body>

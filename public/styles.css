@@ -37,7 +37,8 @@ fieldset { border: 0; border-top: 1px solid var(--line); margin: 2rem 0 0; paddi
 .checks.stacked { flex-direction: column; align-items: start; }
 .preview { display: grid; grid-template-columns: 7rem 1fr; gap: 1.5rem; align-items: center; min-height: 12rem; margin: 2rem 0; padding: 1.5rem; border: 1px dashed #889286; background: #eef0e9; }
 .preview-mark { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: var(--forest); color: var(--acid); font-weight: 900; }
-.generated-image { width: 7rem; aspect-ratio: 3 / 4; object-fit: cover; border: 3px solid var(--forest); }
+.generated-image { width: 9rem; aspect-ratio: 1; object-fit: cover; border: 3px solid var(--forest); }
+.preview.verified { border-style: solid; background: #e7eddf; }
 .preview.error { border-color: #9b302c; background: #f8e8e6; }
 .receipt { margin-top: 2rem; padding: clamp(1.2rem, 4vw, 2.5rem); background: var(--ink); color: white; }
 .decision { display: inline-block; margin: .5rem 0 2rem; padding: .6rem .9rem; background: var(--acid); color: var(--ink); font-size: clamp(2rem, 5vw, 4rem); font-weight: 950; letter-spacing: -.05em; text-transform: uppercase; }
