@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "src/server.mjs": {
+      "maxDuration": 60
+    }
+  }
+}

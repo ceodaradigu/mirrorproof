@@ -8,6 +8,7 @@ import {
   toYouCamPayload,
   validateHttpsImageUrl,
 } from "../src/mirrorproof.mjs";
+import { authorizeLiveJudge } from "../src/live-access.mjs";
 import { requestYouCamTryOn } from "../src/youcam-client.mjs";
 
 const validInput = {
@@ -127,4 +128,20 @@ test("publishes a redacted, successful live-integration evidence record", async 
   assert.equal("api_key" in proof, false);
   assert.equal("signed_result_url" in proof, false);
   assert.equal("task_id" in proof, false);
+});
+
+test("live judge mode fails closed without both server secrets", () => {
+  assert.deepEqual(
+    authorizeLiveJudge({ apiKey: "private-key", expectedToken: "", suppliedToken: "" }),
+    { allowed: false, statusCode: 503, error: "Live judge mode is not configured" },
+  );
+});
+
+test("live judge mode rejects the wrong token and accepts an exact token", () => {
+  const configured = { apiKey: "private-key", expectedToken: "judge-only" };
+  assert.equal(authorizeLiveJudge({ ...configured, suppliedToken: "wrong" }).statusCode, 403);
+  assert.deepEqual(authorizeLiveJudge({ ...configured, suppliedToken: "judge-only" }), {
+    allowed: true,
+    statusCode: 200,
+  });
 });

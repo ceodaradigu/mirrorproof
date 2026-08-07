@@ -2,6 +2,8 @@
 
 MirrorProof turns an AI apparel preview into a calibrated purchase-decision receipt. It records what the shopper learned from the preview and keeps physical fit, comfort, fabric and return-policy uncertainty visible.
 
+MirrorProof deliberately does **not** calculate a visual-confidence or fit-confidence score. A positive preview remains `compare` until the shopper independently confirms retailer size information, fabric details and return-policy acceptance; only then can the receipt say `buy`.
+
 ## Current evidence boundary
 
 The public interaction starts in explicitly labelled safe demo mode, so visitor clicks do **not** spend API units. The live integration itself was verified on 7 August 2026 with YouCam's official sample assets: the Clothes V3 task returned HTTP/API 200, completed with `task_status: success` after one poll, and produced the labelled image in `public/evidence/mirrorproof-youcam-result.jpg`.
