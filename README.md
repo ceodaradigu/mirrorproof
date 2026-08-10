@@ -60,3 +60,7 @@ This project is being developed with AI assistance. The repository distinguishes
 - 2:45 end-to-end video: https://youtu.be/ak7e34FdiZQ
 
 The video is public, identifies AI-assisted production, labels the generated try-on result, shows the verified YouCam evidence boundary and stays within the competition's required one-to-three-minute duration.
+
+## License
+
+MirrorProof is available under the [Apache License 2.0](LICENSE).
